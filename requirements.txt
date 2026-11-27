@@ -1,0 +1,3 @@
+# Everything needed to run the API and the dashboard locally.
+-r requirements-api.txt
+-r requirements-dashboard.txt

@@ -1,0 +1,9 @@
+# Shared runtime dependencies (pinned to the tested versions).
+# The saved model was trained with scikit-learn 1.6.1 and will not load reliably on other versions.
+numpy==2.2.6
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.18.1
+joblib==1.6.0
+shap==0.54.1
+PyYAML==6.0.4
