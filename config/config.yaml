@@ -1,0 +1,59 @@
+# Single source of truth for paths, seeds, schema and serving parameters.
+# Override the location with the PI_CONFIG environment variable.
+project: purchase-intent-xai
+seed: 42
+test_size: 0.2
+target: Converted
+id_column: session_id
+
+paths:
+  raw_sessions: data/raw/ecommerce_sessions.csv
+  clean_sessions: data/clean_sessions.csv
+  train: data/train.csv
+  test: data/test.csv
+  model: models/final_model.joblib
+  model_info: models/model_info.json
+  model_results: reports/model_results.csv
+  feature_importance: reports/feature_importance.csv
+  threshold_table: bi/threshold_table.csv
+  sessions_scored: bi/sessions_scored.csv
+  eval_metrics: reports/evaluation_addendum_metrics.json
+
+schema:
+  raw_columns:
+    - Administrative
+    - Administrative_Duration
+    - Informational
+    - Informational_Duration
+    - ProductRelated
+    - ProductRelated_Duration
+    - BounceRates
+    - ExitRates
+    - PageValues
+    - SpecialDay
+    - Month
+    - OperatingSystems
+    - Browser
+    - Region
+    - TrafficType
+    - VisitorType
+    - Weekend
+    - Converted
+  # int-coded IDs that are really categories (never scale these)
+  categorical_columns: [Month, OperatingSystems, Browser, Region, TrafficType, VisitorType]
+  months: [Jan, Feb, Mar, Apr, May, June, Jul, Aug, Sep, Oct, Nov, Dec]
+  visitor_types: [New_Visitor, Returning_Visitor, Other]
+
+serving:
+  top_k_contributors: 5
+  # Confidence = distance between the score and the decision threshold.
+  # Scores are NOT calibrated, so this is a ranking-margin indicator only.
+  confidence_high_margin: 0.20
+  confidence_medium_margin: 0.08
+  # Risk band: High >= threshold, Medium >= threshold * medium_fraction, else Low.
+  risk_medium_fraction: 0.5
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: purchase-intent
+  registered_model: purchase-intent-random-forest

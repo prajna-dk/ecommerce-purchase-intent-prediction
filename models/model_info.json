@@ -1,0 +1,30 @@
+{
+  "model": "Random Forest",
+  "scenario": "B_without_PageValues",
+  "uses_PageValues": false,
+  "threshold": 0.72,
+  "stage5_cv_pr_auc": 0.5281,
+  "tuned_cv_pr_auc": 0.5286306191461063,
+  "best_params": {
+    "model__min_samples_leaf": 5,
+    "model__n_estimators": 400
+  },
+  "test_pr_auc": 0.5447,
+  "test_precision": 0.6311,
+  "test_recall": 0.4085,
+  "confusion_matrix": [
+    [
+      1933,
+      90
+    ],
+    [
+      223,
+      154
+    ]
+  ],
+  "conversion_value": 50,
+  "nudge_cost": 5,
+  "nudge_success": 0.2,
+  "economics_note": "Illustrative assumptions; not causal estimates of nudge impact.",
+  "test_evaluation_note": "Test set evaluated once; do not retune from test results."
+}

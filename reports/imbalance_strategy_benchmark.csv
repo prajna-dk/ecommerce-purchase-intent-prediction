@@ -1,0 +1,4 @@
+strategy,oof_pr_auc,precision_at_0.5,recall_at_0.5,best_threshold_by_net_value,max_illustrative_net_value
+class_weight,0.5242,0.5063,0.5606,0.76,1000.0
+smote,0.4928,0.5065,0.5421,0.68,880.0
+threshold_only,0.5211,0.6204,0.3141,0.56,970.0

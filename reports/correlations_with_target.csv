@@ -1,0 +1,11 @@
+feature,spearman_with_Converted
+PageValues,0.6331
+ProductRelated,0.4102
+ExitRates,-0.3772
+BounceRates,-0.3169
+ProductRelated_Duration,0.291
+Administrative,0.1523
+Administrative_Duration,0.1119
+Informational,0.0828
+Informational_Duration,0.0813
+SpecialDay,0.0053
